@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f5ee">
+<title>AI 教材工作室 | Miss Lam</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f6f5ee;
+    --white: #fffefa;
+    --ink: #182f24;
+    --muted: #4d6055;
+    --rule: #d9ded2;
+    --green: #194d38;
+    --lime: #e4f59f;
+    --warm: #f8e4a8;
+    --red: #912e22;
+    --sans: "Aptos", "PingFang HK", "Microsoft JhengHei", "Noto Sans CJK HK", sans-serif;
+    --serif: Georgia, "Songti TC", "PMingLiU", "Noto Serif CJK HK", serif;
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 var(--sans); }
+  a { color: inherit; }
+  button { font: inherit; cursor: pointer; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 3px solid #b34d12; outline-offset: 5px; }
+  h1, h2, h3, p, pre { margin: 0; }
+  .wrap { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
+  .skip { position: absolute; top: 10px; left: 12px; z-index: 10; background: white; padding: 8px 12px; transform: translateY(-150%); }
+  .skip:focus { transform: none; }
+  .header { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--rule); }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 750; letter-spacing: -.02em; }
+  .brand-icon { display: grid; place-items: center; width: 37px; height: 37px; border-radius: 12px; color: var(--lime); background: var(--green); font: bold 15px var(--mono); }
+  nav { display: flex; gap: clamp(14px, 3.4vw, 40px); }
+  nav a { font-size: .9rem; text-decoration: none; color: var(--muted); font-weight: 650; padding-block: 7px; }
+  nav a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .hero { display: grid; grid-template-columns: 1.03fr 1fr; gap: clamp(30px, 6vw, 85px); align-items: center; padding-block: clamp(38px, 7vw, 90px); }
+  .eyebrow { font: 700 .78rem/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--green); }
+  h1 { margin: 14px 0 18px; font: 800 clamp(2.6rem, 5.8vw, 5.25rem)/1.12 var(--serif); letter-spacing: -.065em; }
+  .lede { color: var(--muted); max-width: 36ch; font-size: clamp(1rem, 1.5vw, 1.16rem); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .button { display: inline-flex; justify-content: center; align-items: center; gap: 9px; min-height: 44px; border-radius: 8px; border: 1px solid var(--green); background: var(--green); color: white; padding: 9px 17px; font-weight: 750; font-size: .93rem; text-decoration: none; transition: background .15s, color .15s; }
+  .button:hover { background: #286348; }
+  .button.secondary { color: var(--green); background: transparent; }
+  .button.secondary:hover { background: #edf1dc; }
+  .hero-art { min-width: 0; padding: clamp(22px, 4vw, 46px); border-radius: 24px; background-color: var(--green); background-image: radial-gradient(#ffffff31 1px, transparent 1px); background-size: 17px 17px; }
+  .hero-sheet { max-width: 392px; margin: auto; overflow: hidden; transform: rotate(-4deg); background: var(--white); border: 1px solid #123726; border-radius: 15px; box-shadow: 12px 12px #0d2c20; }
+  .window { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 11px 15px; border-bottom: 1px solid var(--rule); font: 700 .75rem var(--mono); }
+  .lights { letter-spacing: .2em; color: #557466; }
+  .art-body { padding: clamp(15px, 3vw, 29px); }
+  .art-fruit { display: grid; place-items: center; height: clamp(82px, 11vw, 124px); border-radius: 10px; background: var(--lime); font-size: clamp(2.8rem, 6vw, 5rem); }
+  .letters { display: flex; gap: clamp(4px, 1vw, 7px); margin-top: 13px; }
+  .letters span { flex: 1; min-width: 0; text-align: center; padding: 8px 0; border: 1px solid var(--rule); border-radius: 6px; font: 700 clamp(.9rem, 2vw, 1.3rem) var(--mono); }
+  .letters .missing { background: var(--warm); border-color: #d4aa42; }
+  .section { border-top: 1px solid var(--rule); padding-block: clamp(32px, 5.3vw, 66px); scroll-margin-top: 14px; }
+  .section h2 { font: 800 clamp(1.85rem, 3.9vw, 3.1rem)/1.18 var(--serif); letter-spacing: -.04em; }
+  .section-intro { margin-top: 10px; color: var(--muted); }
+  .demo-layout { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: 28px; align-items: start; }
+  .demo-layout .section-intro { max-width: 30ch; }
+  .game { overflow: hidden; background: var(--white); border: 1px solid var(--rule); border-radius: 19px; }
+  .game-bar { display: flex; flex-wrap: wrap; justify-content: space-between; row-gap: 4px; column-gap: 15px; padding: 11px 20px; color: var(--green); background: var(--lime); font: 700 .85rem/1.65 var(--mono); }
+  .game-main { padding: 20px; }
+  .intro-game { display: grid; justify-items: start; gap: 12px; padding-block: 3px; }
+  .intro-game p, .result p { color: var(--muted); }
+  .question-line { display: flex; gap: 14px; align-items: center; }
+  .fruit { width: 65px; height: 65px; display: grid; place-content: center; flex-shrink: 0; border-radius: 11px; background: #eef1e6; font-size: 2rem; }
+  .word { font: 800 clamp(1.15rem, 3.3vw, 1.9rem)/1.4 var(--mono); letter-spacing: .08em; }
+  .hint { color: var(--muted); }
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 10px; }
+  .choice { min-width: 52px; min-height: 46px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--green); background: var(--white); color: var(--ink); font: 750 1.05rem var(--mono); }
+  .choice:hover:not(:disabled), .choice.correct { background: var(--lime); }
+  .choice.incorrect { background: #fae1d7; color: var(--red); border-color: var(--red); }
+  .choice:disabled { cursor: default; }
+  .feedback { min-height: 1.65em; margin-bottom: 10px; color: var(--muted); }
+  .result { display: grid; gap: 10px; justify-items: start; }
+  .result h3 { font-size: 1.4rem; }
+  .prompt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 23px; }
+  .prompt-card { min-width: 0; background: var(--white); border: 1px solid var(--rule); border-radius: 15px; padding: clamp(16px, 2.5vw, 28px); }
+  .prompt-card h3 { margin-bottom: 11px; font-size: 1.2rem; }
+  pre { padding: 14px; margin-bottom: 15px; border-radius: 8px; color: var(--ink); background: #edf1e7; white-space: pre-wrap; overflow-wrap: anywhere; font: .91rem/1.7 var(--mono); }
+  .copy-status { display: block; min-height: 1.65em; color: var(--muted); margin-top: 6px; font-size: .9rem; }
+  .publish-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; padding-left: 24px; margin-block: 22px 0; }
+  .publish-grid li { padding-left: 5px; }
+  .publish-grid li::marker { font-weight: 800; color: var(--green); }
+  .publish-grid b { display: block; margin-bottom: 4px; }
+  .publish-grid p { color: var(--muted); }
+  details { margin-top: 24px; }
+  summary { font-weight: 750; cursor: pointer; width: fit-content; }
+  details p { color: var(--muted); margin-top: 8px; }
+  .example-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+  .example-links a { text-underline-offset: 3px; }
+  footer { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--rule); padding-block: 17px 25px; color: var(--muted); font-size: .86rem; }
+  footer a { text-decoration: none; }
+  @media (max-width: 760px) {
+    .wrap { width: calc(100% - 36px); }
+    .hero, .demo-layout { grid-template-columns: 1fr; }
+    .hero { gap: 25px; }
+    .hero-art { padding: 24px; }
+    .hero-sheet { max-width: 330px; }
+    .art-fruit { height: 82px; }
+    .prompt-grid, .publish-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 430px) {
+    .header { min-height: 0; align-items: flex-start; flex-direction: column; gap: 5px; padding-block: 12px; }
+    nav { gap: 22px; }
+    .hero-art { padding: 18px 24px 25px; }
+    .game-bar, .game-main { padding-inline: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .button { transition: none; }
+  }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="wrap header">
+  <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">&lt;/&gt;</span> Miss Lam’s Teaching Lab</a>
+  <nav aria-label="工作坊導覽">
+    <a href="#demo">試玩教材</a>
+    <a href="#prompts">AI 提示詞</a>
+    <a href="#publish">發佈步驟</a>
+  </nav>
+</header>
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <p class="eyebrow">QTN Workshop / AI + GitHub Pages</p>
+      <h1 id="title">AI 教材工作室</h1>
+      <p class="lede">先試玩水果串字，再用 AI 改出自己的版本，發佈成學生可以開啟的教學網頁。</p>
+      <div class="actions">
+        <a class="button" href="#demo">試玩水果串字 <span aria-hidden="true">↓</span></a>
+        <a class="button secondary" href="#prompts">查看 AI 提示詞</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-sheet">
+        <div class="window"><span class="lights">●●●</span><span>index.html</span></div>
+        <div class="art-body">
+          <div class="art-fruit">🍊</div>
+          <div class="letters"><span>O</span><span>R</span><span class="missing">?</span><span>N</span><span>G</span><span>E</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" class="section demo-layout" aria-labelledby="demo-title">
+    <div>
+      <h2 id="demo-title">水果串字挑戰</h2>
+      <p class="section-intro">看圖和中文提示，選出缺少的英文字母。每題 1 分，試在 60 秒內完成 10 題。</p>
+    </div>
+    <div class="game" aria-label="水果串字遊戲">
+      <div class="game-bar">
+        <span id="progress">10 題</span>
+        <span id="score">得分 0</span>
+        <span id="time" role="timer">剩餘 60 秒</span>
+      </div>
+      <div class="game-main">
+        <div id="intro-game" class="intro-game">
+          <p>選好字母後會顯示答案。按「下一題」繼續。</p>
+          <button id="start" class="button" type="button">開始挑戰</button>
+        </div>
+        <div id="round" hidden>
+          <div class="question-line">
+            <div id="fruit" class="fruit" aria-hidden="true"></div>
+            <div><p id="word" class="word" tabindex="-1"></p><p id="hint" class="hint"></p></div>
+          </div>
+          <div id="choices" class="choices" role="group" aria-label="選擇缺少的字母"></div>
+          <p id="feedback" class="feedback" role="status"></p>
+          <button id="next" class="button" type="button" hidden>下一題</button>
+        </div>
+        <div id="result" class="result" hidden>
+          <h3 id="result-title" tabindex="-1"></h3>
+          <p id="result-score"></p>
+          <button id="restart" class="button" type="button">再玩一次</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prompts" class="section" aria-labelledby="prompt-title">
+    <h2 id="prompt-title">給 AI 的提示詞</h2>
+    <p class="section-intro">可以從零做一個教材，或貼上現有的 HTML，請 AI 只改一項功能。</p>
+    <div class="prompt-grid">
+      <article class="prompt-card">
+        <h3>生成一個串字遊戲</h3>
+        <pre id="create-prompt">為小學生設計繁體中文介面的水果串字遊戲。每題顯示水果 emoji、中文提示和一個缺字的英文生字，提供三個字母選項。共 10 題，每題 1 分，整局限時 60 秒。
+
+選答後鎖定該題選項，保留字母的位置，顯示答案和完整串法。超時或完成全部題目便顯示總分，並可重新開始。
+
+將 HTML、CSS 和 JavaScript 全部放進同一個 index.html，使用手機也能操作。請輸出完整程式碼。</pre>
+        <button class="button secondary" type="button" data-copy="create-prompt">複製生成提示詞</button>
+        <span class="copy-status" role="status"></span>
+      </article>
+      <article class="prompt-card">
+        <h3>修改一項課堂需要</h3>
+        <pre id="edit-prompt">以下是我現有的 index.html。請把水果串字遊戲的整局限時由 60 秒改為 45 秒，並同步更新畫面上的時間說明。
+
+保留原有題目、計分、答案提示、重新開始功能和版面。請輸出完整的 index.html。
+
+我會測試開始時是否顯示 45 秒，以及倒數至 0 秒時能否顯示得分。</pre>
+        <button class="button secondary" type="button" data-copy="edit-prompt">複製修改提示詞</button>
+        <span class="copy-status" role="status"></span>
+      </article>
+    </div>
+  </section>
+
+  <section id="publish" class="section" aria-labelledby="publish-title">
+    <h2 id="publish-title">把教材發佈出去</h2>
+    <ol class="publish-grid">
+      <li><b>上載檔案</b><p>建立公開 repository，把 <code>index.html</code> 放在 <code>main</code> 的根目錄並 commit。</p></li>
+      <li><b>啟用 GitHub Pages</b><p>進入 Settings → Pages，選擇 Deploy from a branch，指定 <code>main</code> 和 <code>/(root)</code> 後儲存。</p></li>
+      <li><b>用另一部裝置試玩</b><p>待網站發佈，從 Settings → Pages 開啟網站，試答一題，再測試重新開始。</p></li>
+    </ol>
+    <details>
+      <summary>原有分頁連結示範</summary>
+      <p>把分頁檔案一併放在首頁所在的資料夾後，以下相對連結便可使用。</p>
+      <div class="example-links">
+        <a href="page1.html">Page 1</a>
+        <a href="page2.html">Page 2</a>
+        <a href="page3.html">Page 3</a>
+      </div>
+    </details>
+  </section>
+</main>
+<footer class="wrap"><span>Miss Lam’s Teaching Lab</span><a href="#top">返回頂部 ↑</a></footer>
+<script>
+  // 教學修改點：可改全局限時或下方題庫。
+  const duration = 60;
+  const questions = [
+    { fruit: "🍎", hint: "蘋果", word: "APPLE", missing: 2, options: ["B", "P", "T"] },
+    { fruit: "🍌", hint: "香蕉", word: "BANANA", missing: 0, options: ["B", "D", "P"] },
+    { fruit: "🍇", hint: "提子", word: "GRAPE", missing: 1, options: ["L", "S", "R"] },
+    { fruit: "🍊", hint: "橙", word: "ORANGE", missing: 2, options: ["E", "A", "O"] },
+    { fruit: "🍋", hint: "檸檬", word: "LEMON", missing: 2, options: ["M", "N", "R"] },
+    { fruit: "🥭", hint: "芒果", word: "MANGO", missing: 3, options: ["C", "K", "G"] },
+    { fruit: "🍑", hint: "桃", word: "PEACH", missing: 2, options: ["A", "E", "I"] },
+    { fruit: "🍐", hint: "梨", word: "PEAR", missing: 1, options: ["I", "E", "U"] },
+    { fruit: "🍒", hint: "車厘子", word: "CHERRY", missing: 0, options: ["B", "S", "C"] },
+    { fruit: "🍉", hint: "西瓜", word: "WATERMELON", missing: 0, options: ["V", "W", "M"] }
+  ];
+
+  const element = (id) => document.getElementById(id);
+  let questionIndex = 0;
+  let score = 0;
+  let deadline = 0;
+  let clock;
+  let active = false;
+  let answered = false;
+
+  function refreshCounters() {
+    element("progress").textContent = '第 ' + (questionIndex + 1) + ' / ' + questions.length + ' 題';
+    element("score").textContent = '得分 ' + score;
+  }
+
+  function finish(timedOut) {
+    active = false;
+    window.clearInterval(clock);
+    element("round").hidden = true;
+    element("result-title").textContent = timedOut ? "時間到！" : "完成挑戰！";
+    element("result-score").textContent = '你得到 ' + score + ' / ' + questions.length + ' 分。';
+    element("result").hidden = false;
+    element("result-title").focus();
+  }
+
+  function refreshTime() {
+    const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    element("time").textContent = '剩餘 ' + remaining + ' 秒';
+    if (remaining === 0 && active) finish(true);
+  }
+
+  function showQuestion() {
+    const question = questions[questionIndex];
+    const start = question.word.slice(0, question.missing);
+    const end = question.word.slice(question.missing + 1);
+    answered = false;
+    element("fruit").textContent = question.fruit;
+    element("hint").textContent = question.hint;
+    element("word").textContent = start + "_" + end;
+    element("word").setAttribute("aria-label", question.hint + '，' + [start, "空格", end].filter(Boolean).join(" "));
+    element("feedback").textContent = "";
+    element("next").hidden = true;
+    const choices = element("choices");
+    choices.replaceChildren();
+    for (const letter of question.options) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "choice";
+      button.textContent = letter;
+      button.addEventListener("click", () => answer(question, button));
+      choices.append(button);
+    }
+    refreshCounters();
+    element("word").focus();
+  }
+
+  function answer(question, selected) {
+    refreshTime();
+    if (!active || answered) return;
+    answered = true;
+    const correctLetter = question.word[question.missing];
+    const correct = selected.textContent === correctLetter;
+    if (correct) score += 1;
+    for (const button of element("choices").children) {
+      button.disabled = true;
+      if (button.textContent === correctLetter) button.classList.add("correct");
+    }
+    if (!correct) selected.classList.add("incorrect");
+    element("feedback").textContent = (correct ? "答對了！" : "答案是 " + correctLetter + "。") + ' 完整串法：' + question.word;
+    refreshCounters();
+    const next = element("next");
+    next.textContent = questionIndex + 1 === questions.length ? "查看結果" : "下一題";
+    next.hidden = false;
+    next.focus();
+  }
+
+  function startGame() {
+    window.clearInterval(clock);
+    questionIndex = 0;
+    score = 0;
+    active = true;
+    deadline = Date.now() + duration * 1000;
+    element("intro-game").hidden = true;
+    element("result").hidden = true;
+    element("round").hidden = false;
+    showQuestion();
+    refreshTime();
+    clock = window.setInterval(refreshTime, 200);
+  }
+
+  element("start").addEventListener("click", startGame);
+  element("restart").addEventListener("click", startGame);
+  element("next").addEventListener("click", () => {
+    refreshTime();
+    if (!active || !answered) return;
+    if (questionIndex + 1 === questions.length) {
+      finish(false);
+      return;
+    }
+    questionIndex += 1;
+    showQuestion();
+  });
+
+  for (const button of document.querySelectorAll("[data-copy]")) {
+    button.addEventListener("click", async () => {
+      const prompt = element(button.dataset.copy);
+      const status = button.nextElementSibling;
+      try {
+        await navigator.clipboard.writeText(prompt.textContent);
+        status.textContent = "已複製。";
+      } catch {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(prompt);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = "已選取提示詞，請使用瀏覽器的複製功能。";
+      }
+    });
+  }
+</script>
+</body>
+</html>
